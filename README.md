@@ -1,3 +1,5 @@
+**Português** | [English](README.en.md)
+
 # VPN Instances Template (AWS)
 
 Templates para provisionar instâncias VPN na **AWS** com um único script `bash`

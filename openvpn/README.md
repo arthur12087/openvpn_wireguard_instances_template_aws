@@ -1,3 +1,5 @@
+**Português** | [English](README.en.md)
+
 # OpenVPN + ovpn-admin na AWS (EC2 + Docker Compose)
 
 Provisiona, com um único script, uma instância **EC2** rodando **OpenVPN** e a

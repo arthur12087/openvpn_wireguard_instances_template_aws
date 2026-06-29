@@ -1,3 +1,5 @@
+**Português** | [English](README.en.md)
+
 # WireGuard na AWS (EC2 + wg-easy + Docker)
 
 Provisiona, com um único script, uma instância **EC2** rodando **WireGuard** via
