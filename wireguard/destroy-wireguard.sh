@@ -26,6 +26,13 @@ PROJECT_NAME="${PROJECT_NAME:-wireguard-wgeasy}"
 STATE_FILE="${OUTPUT_DIR}/state.env"
 [ -f "$STATE_FILE" ] && { set -a; source "$STATE_FILE"; set +a; }
 
+# Variáveis AWS_* vazias (exportadas pelo `set -a`) confundem o AWS CLI —
+# ex.: AWS_PROFILE="" causa "The config profile () could not be found".
+[ -n "${AWS_PROFILE:-}" ]           || unset AWS_PROFILE
+[ -n "${AWS_SESSION_TOKEN:-}" ]     || unset AWS_SESSION_TOKEN
+[ -n "${AWS_ACCESS_KEY_ID:-}" ]     || unset AWS_ACCESS_KEY_ID
+[ -n "${AWS_SECRET_ACCESS_KEY:-}" ] || unset AWS_SECRET_ACCESS_KEY
+
 : "${AWS_REGION:?defina AWS_REGION no .env}"
 # Autenticação: chaves de acesso do .env > profile > cadeia padrão
 AWS_ARGS=(--region "$AWS_REGION")

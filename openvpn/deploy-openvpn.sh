@@ -34,6 +34,14 @@ die()  { echo -e "${c_err}[x]${c_off} $*" >&2; exit 1; }
 set -a; # shellcheck disable=SC1090
 source "$ENV_FILE"; set +a
 
+# Variáveis AWS_* vazias (exportadas pelo `set -a` ao ler o .env) confundem o
+# AWS CLI — ex.: AWS_PROFILE="" causa "The config profile () could not be found".
+# Removemos as que estiverem vazias.
+[ -n "${AWS_PROFILE:-}" ]           || unset AWS_PROFILE
+[ -n "${AWS_SESSION_TOKEN:-}" ]     || unset AWS_SESSION_TOKEN
+[ -n "${AWS_ACCESS_KEY_ID:-}" ]     || unset AWS_ACCESS_KEY_ID
+[ -n "${AWS_SECRET_ACCESS_KEY:-}" ] || unset AWS_SECRET_ACCESS_KEY
+
 # Defaults para opcionais
 INSTANCE_TYPE="${INSTANCE_TYPE:-t3.small}"
 ROOT_VOLUME_GB="${ROOT_VOLUME_GB:-30}"
