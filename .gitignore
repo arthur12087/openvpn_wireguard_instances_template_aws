@@ -1,0 +1,6 @@
+# Segredos e saídas locais — NUNCA commitar
+.env
+out/
+*.pem
+*.ovpn
+state.env
